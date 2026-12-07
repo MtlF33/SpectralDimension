@@ -1,0 +1,41 @@
+# Builds the Mac version of Spectral Dimension on a GitHub-hosted Mac (we develop on Windows).
+# Start it from GitHub: Actions > "Build macOS" > Run workflow (or it runs when a v* tag is pushed).
+# Result: the "SpectralDimension-macOS" artifact = dist/macos/SpectralDimension-<version>-macOS.zip
+name: Build macOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache the libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            JUCE
+          key: deps-juce-8.0.17-security
+
+      - name: Build, test and package
+        run: bash macos/build-macos.sh
+
+      - name: Validate the Audio Unit with Apple's auval
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build-macos/package/root/Library/Audio/Plug-Ins/Components/Spectral Dimension.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 2
+          # Must match PLUGIN_CODE / PLUGIN_MANUFACTURER_CODE in CMakeLists.txt
+          auval -v aufx Tsdm Ttau
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpectralDimension-macOS
+          path: dist/macos/*.zip
+          if-no-files-found: error

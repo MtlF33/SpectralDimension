@@ -1,0 +1,40 @@
+SPECTRAL DIMENSION - reverb créative expérimentale pour Mac (VST3 + Audio Unit)
+================================================================================
+
+Fonctionne sur macOS 11 ou plus récent, Mac Intel comme Apple Silicon (M1, M2, M3, M4...).
+Utilisable dans FL Studio, Logic Pro, GarageBand, Ableton Live, Reaper... (VST3 ou AU).
+Le mode d'emploi complet est dans MANUEL.txt.
+
+
+INSTALLER
+---------
+1. Double-cliquez sur le fichier "SpectralDimension-<version>.pkg".
+
+2. macOS va sûrement dire qu'il ne peut pas vérifier le développeur (le plugin est fait
+   maison et n'est pas certifié par Apple). C'est normal :
+     - cliquez sur "OK" (ou "Terminé"),
+     - ouvrez Réglages Système > Confidentialité et sécurité,
+     - descendez jusqu'au message sur le .pkg et cliquez sur "Ouvrir quand même",
+     - confirmez avec votre mot de passe.
+   (Autre méthode : clic droit sur le .pkg > Ouvrir > Ouvrir.)
+
+3. Suivez l'installateur (Continuer > Installer, mot de passe de votre session).
+
+Le plugin est installé dans :
+    /Library/Audio/Plug-Ins/VST3/Spectral Dimension.vst3
+    /Library/Audio/Plug-Ins/Components/Spectral Dimension.component   (Audio Unit)
+
+
+LE TROUVER
+----------
+- FL Studio : Options > Manage plugins > Find plugins, puis étoile sur "Spectral Dimension".
+- Logic Pro / GarageBand : effets Audio Units > 33Audio > Spectral Dimension.
+- Ableton, Reaper... : relancez la recherche de plugins.
+
+Les presets que vous enregistrez vont dans Documents/Spectral Dimension/Presets.
+
+
+DÉSINSTALLER
+------------
+Double-cliquez sur "Desinstaller Spectral Dimension.command" (si macOS le bloque : clic droit > Ouvrir >
+Ouvrir), puis tapez le mot de passe de votre session. Vos presets sont conservés.

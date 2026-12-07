@@ -1,0 +1,7 @@
+Reverb33 - logiciels tiers / third-party software
+===============================================
+
+Reverb33 est construit avec JUCE (https://juce.com), (c) Raw Material Software Limited,
+utilise selon les conditions de licence JUCE (https://juce.com/legal/juce-8-licence/).
+
+Aucun autre code tiers n'est inclus.

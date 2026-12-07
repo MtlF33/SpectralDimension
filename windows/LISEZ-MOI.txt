@@ -1,0 +1,17 @@
+﻿SPECTRAL DIMENSION - reverb créative expérimentale (VST3) par 33Audio
+=======================================================================
+
+INSTALLER
+Lance SpectralDimension-Setup-<version>.exe avec FL Studio fermé.
+Le plugin est installé dans C:\Program Files\Common Files\VST3\Spectral Dimension.vst3
+
+LE TROUVER DANS FL STUDIO
+Options > Manage plugins > Find plugins, puis étoile sur "Spectral Dimension" (dans les effets).
+
+MODE D'EMPLOI
+Le manuel complet (MANUEL.txt) est installé à côté de ce fichier :
+C:\Program Files\33Audio\Spectral Dimension\
+
+DÉSINSTALLER
+Paramètres Windows > Applications > Spectral Dimension (VST3) > Désinstaller.
+Tes presets (Documents\Spectral Dimension\Presets) sont conservés.

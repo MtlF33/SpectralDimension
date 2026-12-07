@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Spectral Dimension — 3 directions d'interface</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #111214; color: #d9dde6; font-family: "Segoe UI", system-ui, sans-serif; }
+  .intro { max-width: 940px; margin: 28px auto 8px; padding: 0 20px; }
+  .intro h1 { font-weight: 500; font-size: 22px; margin: 0 0 6px; }
+  .intro p { margin: 0; color: #9aa0ad; font-size: 14px; line-height: 1.6; }
+  .concept { max-width: 940px; margin: 26px auto 40px; padding: 0 20px; }
+  .concept h2 { font-weight: 500; font-size: 18px; margin: 0 0 4px; }
+  .concept .why { color: #9aa0ad; font-size: 14px; margin: 0 0 12px; line-height: 1.6; }
+  .frame { position: relative; width: 900px; height: 560px; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  canvas { position: absolute; inset: 0; }
+  .note { font-size: 12px; color: #6f7480; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Spectral Dimension — 3 directions d'interface</h1>
+  <p>Maquettes animées (les mouvements ici sont simulés pour montrer l'idée ; dans le plugin, chaque animation sera
+  pilotée par le vrai son et les vrais réglages). Même disposition pour les trois : modes en haut, niveaux
+  EASY / ADVANCED / EXPERIMENTAL, grande visualisation au centre, modules créatifs à droite, gros boutons en bas.</p>
+</div>
+
+<div class="concept">
+  <h2>A — ORBITE (observatoire spatial)</h2>
+  <p class="why">Noir bleuté, cyan glacé + violet doux : clair, aérien, « cristal ». Au centre, l'espace vu d'en haut :
+  les anneaux = SIZE, les particules = réflexions (leur traînée = DECAY), la couronne extérieure = spectre du wet.
+  Boutons = anneaux fins lumineux.</p>
+  <div class="frame"><canvas id="a" width="900" height="560"></canvas></div>
+</div>
+
+<div class="concept">
+  <h2>B — PRISME (verre spectral)</h2>
+  <p class="why">Noir pur, couleurs irisées de prisme qui suivent la fréquence (grave = rouge, aigu = violet). Au centre,
+  le spectre de la queue qui défile en 3D comme un paysage de crêtes : on voit la reverb mourir, se figer (FREEZE), se
+  décaler (SHIFT). Boutons facettés.</p>
+  <div class="frame"><canvas id="b" width="900" height="560"></canvas></div>
+</div>
+
+<div class="concept">
+  <h2>C — ORGANISME (bio-tech)</h2>
+  <p class="why">Anthracite, menthe bioluminescente + ambre. Au centre, une membrane vivante : sa taille = SIZE, sa
+  déformation = MODULATION / DIFFUSION, les filaments intérieurs = réflexions, elle respire avec le niveau du son.
+  Boutons = capsules arrondies.</p>
+  <div class="frame"><canvas id="c" width="900" height="560"></canvas></div>
+</div>
+<p class="note" style="text-align:center">Maquettes non fonctionnelles — aucun réglage n'est relié à du son ici.</p>
+
+<script>
+const MODES = ["ROOM", "HALL", "PLATE", "CLOUD", "INFINITE", "SPECTRAL"];
+const LEVELS = ["EASY", "ADVANCED", "EXPERIMENTAL"];
+const KNOBS = [["SIZE", .55, "55 %"], ["DECAY", .42, "2.8 s"], ["PRE-DELAY", .3, "20 ms"], ["DIFFUSION", .75, "75 %"], ["WIDTH", .66, "100 %"], ["MIX", .3, "30 %"]];
+const FX = ["FREEZE", "SHIMMER", "CRUSH", "REVERSE", "INFINITY"];
+function rnd(s) { let x = Math.sin(s * 12.9898) * 43758.5453; return x - Math.floor(x); }
+function spectrum(t, n) { const a = []; for (let i = 0; i < n; i++) { const f = i / n;
+  a.push(Math.max(0, (1 - f * .75) * (.55 + .45 * Math.sin(t * 1.3 + i * .37) * Math.sin(t * .7 + i * .11)) * (f < .04 ? f / .04 : 1))); } return a; }
+function spaced(ctx, text, x, y, sp) { let cx = x; for (const ch of text) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; } return cx - x; }
+function spacedW(ctx, text, sp) { let w = 0; for (const ch of text) w += ctx.measureText(ch).width + sp; return w - sp; }
+
+// ---------- A : ORBITE ----------
+(function () {
+  const c = document.getElementById("a"), g = c.getContext("2d");
+  const ice = "#a9ecff", vio = "#a48cff";
+  const parts = Array.from({ length: 70 }, (_, i) => ({ r: 60 + rnd(i) * 140, a: rnd(i + 9) * 6.28, s: .2 + rnd(i + 3) * .8, z: rnd(i + 5) }));
+  function knob(x, y, v, label, val, on) {
+    g.lineCap = "round";
+    g.strokeStyle = "rgba(169,236,255,.12)"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 26, Math.PI * .75, Math.PI * 2.25); g.stroke();
+    g.strokeStyle = on ? ice : "rgba(169,236,255,.75)"; g.shadowColor = ice; g.shadowBlur = 12;
+    g.beginPath(); g.arc(x, y, 26, Math.PI * .75, Math.PI * (.75 + 1.5 * v)); g.stroke(); g.shadowBlur = 0;
+    const ang = Math.PI * (.75 + 1.5 * v); g.fillStyle = "#fff"; g.beginPath(); g.arc(x + Math.cos(ang) * 26, y + Math.sin(ang) * 26, 2.6, 0, 7); g.fill();
+    g.fillStyle = "#e8f6ff"; g.font = "300 13px Segoe UI"; g.textAlign = "center"; g.fillText(val, x, y + 5);
+    g.fillStyle = "rgba(200,220,240,.55)"; g.font = "500 9px Segoe UI"; g.textAlign = "left"; const w = spacedW(g, label, 2); spaced(g, label, x - w / 2, y + 48, 2);
+  }
+  function frame(t) {
+    g.fillStyle = "#04060c"; g.fillRect(0, 0, 900, 560);
+    const bg = g.createRadialGradient(450, 270, 20, 450, 270, 420); bg.addColorStop(0, "rgba(60,80,160,.22)"); bg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = bg; g.fillRect(0, 0, 900, 560);
+    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(200,220,255,${.15 + .3 * rnd(i + 40)})`; g.fillRect(rnd(i) * 900, rnd(i + 99) * 560, 1, 1); }
+    // header
+    g.fillStyle = "#e9f3ff"; g.font = "300 17px Segoe UI"; g.textAlign = "left"; spaced(g, "SPECTRAL", 26, 36, 5);
+    g.fillStyle = ice; spaced(g, "DIMENSION", 150, 36, 5);
+    g.font = "500 10px Segoe UI";
+    let x = 340; MODES.forEach((m, i) => { const w = spacedW(g, m, 1.5); const on = i === 1;
+      g.fillStyle = on ? ice : "rgba(200,220,240,.4)"; spaced(g, m, x, 34, 1.5);
+      if (on) { g.fillStyle = ice; g.shadowColor = ice; g.shadowBlur = 8; g.fillRect(x, 40, w, 1.5); g.shadowBlur = 0; } x += w + 22; });
+    g.textAlign = "left"; g.font = "500 9px Segoe UI"; LEVELS.forEach((l, i) => { g.fillStyle = i === 1 ? ice : "rgba(200,220,240,.35)"; spaced(g, l, 26 + [0, 52, 136][i], 62, 1.5); });
+    // orbit visual
+    const cx = 450, cy = 250, size = .55 + .08 * Math.sin(t * .4);
+    for (let k = 1; k <= 4; k++) { g.strokeStyle = `rgba(169,236,255,${.05 + .04 * k})`; g.lineWidth = 1; g.beginPath();
+      g.ellipse(cx, cy, 55 * k * (.6 + size * .7), 22 * k * (.6 + size * .7), 0, 0, 7); g.stroke(); }
+    const sp = spectrum(t, 96);
+    for (let i = 0; i < 96; i++) { const a = i / 96 * 6.283 - 1.57, r0 = 175, r1 = r0 + 10 + sp[i] * 46;
+      g.strokeStyle = `rgba(${169 - i},${200 + (i % 30)},255,${.35 + sp[i] * .6})`; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * .46); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * .46); g.stroke(); }
+    parts.forEach((p, i) => { const a = p.a + t * p.s * .5, r = p.r * (.6 + size * .7);
+      for (let k = 0; k < 14; k++) { const aa = a - k * .025, al = (1 - k / 14) * (.25 + .6 * p.z);
+        g.fillStyle = i % 5 ? `rgba(169,236,255,${al})` : `rgba(164,140,255,${al})`;
+        g.fillRect(cx + Math.cos(aa) * r, cy + Math.sin(aa) * r * .42, 1.6, 1.6); } });
+    const core = g.createRadialGradient(cx, cy, 0, cx, cy, 40); core.addColorStop(0, "rgba(230,248,255,.9)"); core.addColorStop(1, "rgba(169,236,255,0)");
+    g.fillStyle = core; g.beginPath(); g.arc(cx, cy, 40, 0, 7); g.fill();
+    g.fillStyle = "rgba(200,220,240,.5)"; g.font = "500 9px Segoe UI"; g.textAlign = "left"; spaced(g, "TAIL 2.8 s   ·   PRE 20 ms   ·   ER 12", 26, 418, 1.5);
+    // fx column
+    FX.forEach((f, i) => { const y = 120 + i * 50, on = i === 1;
+      g.strokeStyle = on ? ice : "rgba(169,236,255,.25)"; g.lineWidth = 1; g.beginPath(); g.arc(800, y, 5, 0, 7); g.stroke();
+      if (on) { g.fillStyle = ice; g.shadowColor = ice; g.shadowBlur = 10; g.beginPath(); g.arc(800, y, 3, 0, 7); g.fill(); g.shadowBlur = 0; }
+      g.fillStyle = on ? "#e8f6ff" : "rgba(200,220,240,.45)"; g.font = "500 10px Segoe UI"; spaced(g, f, 814, y + 4, 1.5); });
+    // knobs
+    g.strokeStyle = "rgba(169,236,255,.08)"; g.beginPath(); g.moveTo(26, 440); g.lineTo(874, 440); g.stroke();
+    KNOBS.forEach((k, i) => knob(120 + i * 132, 488, k[1], k[0], k[2], i === 5));
+    requestAnimationFrame(tt => frame(tt / 1000));
+  }
+  requestAnimationFrame(tt => frame(tt / 1000));
+})();
+
+// ---------- B : PRISME ----------
+(function () {
+  const c = document.getElementById("b"), g = c.getContext("2d");
+  const hist = [];
+  const hue = f => 360 - f * 300;
+  function knob(x, y, v, label, val) {
+    const n = 6, r = 25; g.beginPath();
+    for (let i = 0; i <= n; i++) { const a = i / n * 6.283 + .52; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+    g.fillStyle = "#0b0b0e"; g.fill(); g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 1; g.stroke();
+    const steps = 40; for (let i = 0; i < steps * v; i++) { const a0 = Math.PI * (.75 + 1.5 * i / steps), a1 = Math.PI * (.75 + 1.5 * (i + 1) / steps);
+      g.strokeStyle = `hsl(${hue(i / steps)},90%,65%)`; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r + 7, a0, a1); g.stroke(); }
+    g.fillStyle = "#fff"; g.font = "500 12px Segoe UI"; g.textAlign = "center"; g.fillText(val, x, y + 4);
+    g.fillStyle = "rgba(255,255,255,.45)"; g.font = "500 9px Segoe UI"; g.textAlign = "left"; const w = spacedW(g, label, 2); spaced(g, label, x - w / 2, y + 50, 2);
+  }
+  function frame(t) {
+    g.fillStyle = "#000"; g.fillRect(0, 0, 900, 560);
+    if (!hist.length || t - hist[0].t > .06) { hist.unshift({ t, s: spectrum(t, 72) }); if (hist.length > 34) hist.pop(); }
+    // header
+    g.font = "600 18px Segoe UI"; g.textAlign = "left";
+    const grad = g.createLinearGradient(26, 0, 260, 0); [0, .5, 1].forEach(s => grad.addColorStop(s, `hsl(${hue(s)},90%,70%)`));
+    g.fillStyle = grad; spaced(g, "SPECTRAL DIMENSION", 26, 38, 3);
+    g.font = "500 10px Segoe UI"; let x = 330;
+    MODES.forEach((m, i) => { const w = spacedW(g, m, 1.5) + 18, on = i === 5;
+      g.strokeStyle = on ? `hsl(${hue(i / 5)},90%,65%)` : "rgba(255,255,255,.12)"; g.lineWidth = 1; g.strokeRect(x, 22, w, 22);
+      g.fillStyle = on ? "#fff" : "rgba(255,255,255,.45)"; spaced(g, m, x + 9, 37, 1.5); x += w + 6; });
+    g.font = "500 9px Segoe UI"; g.textAlign = "left"; LEVELS.forEach((l, i) => { g.fillStyle = i === 2 ? "#fff" : "rgba(255,255,255,.35)"; spaced(g, l, 26 + [0, 52, 136][i], 62, 1.5); });
+    // waterfall
+    const ox = 110, oy = 380, W = 560;
+    for (let r = hist.length - 1; r >= 0; r--) { const row = hist[r].s, depth = r / 34, yb = oy - depth * 190, xs = ox + depth * 120, ws = W - depth * 240;
+      g.beginPath(); g.moveTo(xs, yb);
+      row.forEach((v, i) => g.lineTo(xs + i / (row.length - 1) * ws, yb - v * 120 * (1 - depth * .5)));
+      g.lineTo(xs + ws, yb); g.closePath(); g.fillStyle = "rgba(0,0,0,.92)"; g.fill();
+      const lg = g.createLinearGradient(xs, 0, xs + ws, 0); [0, .25, .5, .75, 1].forEach(s => lg.addColorStop(s, `hsla(${hue(s)},95%,65%,${1 - depth * .85})`));
+      g.strokeStyle = lg; g.lineWidth = r === 0 ? 2 : 1; g.stroke(); }
+    g.fillStyle = "rgba(255,255,255,.35)"; g.font = "500 9px Segoe UI";
+    ["100", "1k", "10k"].forEach((l, i) => g.fillText(l, ox + [40, 250, 480][i], oy + 18));
+    g.fillText("TEMPS ↗", ox + W - 70, oy - 200);
+    // spectral side panel
+    g.textAlign = "left"; [["FREEZE", 0], ["SHIFT", .7], ["SPREAD", .45], ["DYN", .3]].forEach((p, i) => { const y = 110 + i * 44;
+      g.fillStyle = "rgba(255,255,255,.5)"; spaced(g, p[0], 730, y, 1.5);
+      g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(730, y + 8, 140, 3);
+      const lg = g.createLinearGradient(730, 0, 870, 0); lg.addColorStop(0, "hsl(330,90%,65%)"); lg.addColorStop(1, "hsl(200,90%,65%)");
+      g.fillStyle = lg; g.fillRect(730, y + 8, 140 * p[1], 3); });
+    FX.forEach((f, i) => { const y = 300 + i * 24, on = i === 0; g.fillStyle = on ? `hsl(${hue(.6)},90%,70%)` : "rgba(255,255,255,.35)";
+      g.fillRect(730, y - 7, 6, 6); spaced(g, f, 744, y, 1.5); });
+    g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 430, 900, 1);
+    KNOBS.forEach((k, i) => knob(120 + i * 132, 482, k[1], k[0], k[2]));
+    requestAnimationFrame(tt => frame(tt / 1000));
+  }
+  requestAnimationFrame(tt => frame(tt / 1000));
+})();
+
+// ---------- C : ORGANISME ----------
+(function () {
+  const c = document.getElementById("c"), g = c.getContext("2d");
+  const mint = "#7dffc4", amber = "#ffb35c";
+  function knob(x, y, v, label, val, warm) {
+    g.fillStyle = "#171a16"; g.beginPath(); g.ellipse(x, y, 27, 31, 0, 0, 7); g.fill();
+    g.strokeStyle = "rgba(125,255,196,.15)"; g.lineWidth = 1; g.stroke();
+    const col = warm ? amber : mint; g.strokeStyle = col; g.lineWidth = 3; g.lineCap = "round"; g.shadowColor = col; g.shadowBlur = 10;
+    g.beginPath(); g.ellipse(x, y, 27, 31, 0, Math.PI * .75, Math.PI * (.75 + 1.5 * v)); g.stroke(); g.shadowBlur = 0;
+    g.fillStyle = "#eafff4"; g.font = "400 12px Segoe UI"; g.textAlign = "center"; g.fillText(val, x, y + 4);
+    g.fillStyle = "rgba(200,240,220,.5)"; g.font = "500 9px Segoe UI"; g.textAlign = "left"; const w = spacedW(g, label, 2); spaced(g, label, x - w / 2, y + 52, 2);
+  }
+  function blob(cx, cy, R, t, k, amp) { g.beginPath();
+    for (let i = 0; i <= 120; i++) { const a = i / 120 * 6.283;
+      const r = R * (1 + amp * (Math.sin(a * 3 + t * .9 + k) * .5 + Math.sin(a * 5 - t * 1.3 + k * 2) * .3 + Math.sin(a * 2 + t * .4) * .4));
+      g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .8); } g.closePath(); }
+  function frame(t) {
+    g.fillStyle = "#0b0d0b"; g.fillRect(0, 0, 900, 560);
+    for (let i = 0; i < 40; i++) { const y = (rnd(i) * 560 - t * 6 * (.3 + rnd(i + 1))) % 560;
+      g.fillStyle = `rgba(125,255,196,${.08 + .12 * rnd(i + 7)})`; g.beginPath(); g.arc(rnd(i + 3) * 900, (y + 560) % 560, 1 + rnd(i + 2) * 2, 0, 7); g.fill(); }
+    g.fillStyle = "#dfffef"; g.font = "300 18px Segoe UI"; g.textAlign = "left"; spaced(g, "spectral", 28, 38, 2);
+    g.fillStyle = mint; g.font = "600 18px Segoe UI"; spaced(g, "dimension", 120, 38, 2);
+    g.font = "500 10px Segoe UI"; let x = 330;
+    MODES.forEach((m, i) => { const w = spacedW(g, m, 1.5) + 22, on = i === 3;
+      g.fillStyle = on ? "rgba(125,255,196,.16)" : "rgba(255,255,255,.03)"; g.beginPath(); g.roundRect(x, 22, w, 24, 12); g.fill();
+      g.fillStyle = on ? mint : "rgba(200,240,220,.45)"; spaced(g, m, x + 11, 38, 1.5); x += w + 6; });
+    g.font = "500 9px Segoe UI"; g.textAlign = "left"; LEVELS.forEach((l, i) => { g.fillStyle = i === 0 ? mint : "rgba(200,240,220,.35)"; spaced(g, l, 28 + [0, 52, 136][i], 62, 1.5); });
+    const cx = 420, cy = 250, breath = 1 + .06 * Math.sin(t * 1.7);
+    for (let L = 4; L >= 0; L--) { blob(cx, cy, (70 + L * 24) * breath, t, L * .7, .08 + L * .02);
+      g.fillStyle = `rgba(125,255,196,${.03 + (4 - L) * .015})`; g.fill(); g.strokeStyle = `rgba(125,255,196,${.12 + (4 - L) * .1})`; g.lineWidth = 1; g.stroke(); }
+    for (let f = 0; f < 18; f++) { const a0 = rnd(f) * 6.283; g.beginPath(); g.moveTo(cx, cy);
+      for (let s = 1; s <= 8; s++) { const a = a0 + Math.sin(t * .6 + f + s * .5) * .25, r = s * 13 * breath;
+        g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .8); }
+      g.strokeStyle = f % 4 ? "rgba(125,255,196,.35)" : "rgba(255,179,92,.5)"; g.lineWidth = 1; g.stroke(); }
+    const core = g.createRadialGradient(cx, cy, 0, cx, cy, 34); core.addColorStop(0, "rgba(255,220,170,.9)"); core.addColorStop(1, "rgba(255,179,92,0)");
+    g.fillStyle = core; g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.fill();
+    // fx pods
+    FX.forEach((f, i) => { const y = 110 + i * 54, on = i === 2, col = on ? amber : "rgba(200,240,220,.35)";
+      g.fillStyle = on ? "rgba(255,179,92,.14)" : "rgba(255,255,255,.03)"; g.beginPath(); g.roundRect(720, y - 16, 150, 32, 16); g.fill();
+      g.fillStyle = col; g.beginPath(); g.arc(738, y, 5, 0, 7); g.fill(); g.font = "500 10px Segoe UI"; spaced(g, f, 752, y + 4, 1.5); });
+    KNOBS.forEach((k, i) => knob(120 + i * 132, 480, k[1], k[0], k[2], i === 1));
+    requestAnimationFrame(tt => frame(tt / 1000));
+  }
+  requestAnimationFrame(tt => frame(tt / 1000));
+})();
+</script>
+</body>
+</html>

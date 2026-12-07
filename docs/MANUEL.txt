@@ -1,0 +1,132 @@
+﻿SPECTRAL DIMENSION - manuel
+reverb créative expérimentale (VST3 / Audio Unit) par 33Audio - version 1.0.0
+==============================================================================
+
+Spectral Dimension crée des espaces : de la petite pièce au nuage infini, avec en plus un traitement
+spectral (on « fige », décale ou étale le son fréquence par fréquence), une modulation calée sur le
+tempo et des modules créatifs (gel, infini, shimmer, crush, reverse).
+
+
+1. L'ÉCRAN
+----------
+En haut à gauche : EASY / ADVANCED / EXPERIMENTAL = combien de réglages on montre.
+  - EASY : l'essentiel (SIZE, DECAY, PRE-DELAY, WIDTH, MIX + FREEZE / SHIMMER / INFINITY).
+  - ADVANCED : tout l'espace (8 réglages) + LOW CUT, HIGH CUT, OUTPUT.
+  - EXPERIMENTAL : absolument tout (lignes SPACE, SPECTRAL, MOVEMENT + modules créatifs).
+  Changer de niveau ne change pas le son : les réglages cachés gardent leur valeur.
+En haut au centre : les 6 MODES (le type d'espace).
+En haut à droite : annuler / rétablir (aussi Ctrl+Z / Ctrl+Y), et la barre des presets.
+
+Au centre, la « membrane » montre ce qui se passe vraiment dans la reverb (rien n'est décoratif) :
+  - sa taille = SIZE ; elle respire avec le volume de la reverb ;
+  - ses couches = DENSITY ; bord rugueux ou lisse = DIFFUSION ; elle ondule avec MODULATION et le LFO ;
+  - les 16 filaments = l'énergie des 16 lignes de la reverb (étincelles au bout avec SHIMMER) ;
+  - le cœur s'allume avec le son qui entre ; chaque attaque envoie une onde (après le PRE-DELAY,
+    elle s'éteint au rythme du DECAY ; elle va vers l'intérieur avec REVERSE) ;
+  - ambre et figée = FREEZE ou INFINITY ; contour en escalier = CRUSH.
+En bas de la membrane : le spectre réel de la reverb ; les zones grisées sont coupées par LOW CUT / HIGH CUT.
+En haut de la membrane : le mode, la durée réelle de la reverb et son niveau (WET).
+
+Gestes : glisser vers le haut / le bas (ou molette) pour tourner un bouton, double-clic = valeur par défaut.
+Les réglages qui n'agissent pas dans l'état actuel sont estompés (ex. RATE quand SYNC est allumé).
+La fenêtre s'agrandit par le coin en bas à droite ; sa taille et le niveau choisi sont gardés avec le projet.
+
+
+2. LES 6 MODES
+--------------
+- ROOM     : une pièce. Courte, proche, naturelle. Rap, batterie, voix « dans la pièce ».
+- HALL     : grande salle. Montée douce, longue, large. Voix, synthés, cordes.
+- PLATE    : plaque de studio. Dense tout de suite, brillante. LA reverb voix classique.
+- CLOUD    : nuage immense qui bouge. Nappes, fins de phrases, ambiances.
+- INFINITE : espace gigantesque, queue 4 fois plus longue que le DECAY affiché.
+- SPECTRAL : salle « de verre » + traitement spectral toujours actif : un son lisse, irréel.
+Les 6 modes sont au même volume (comparaison honnête). Changer de mode fait un fondu court : pas de clic.
+
+
+3. LES RÉGLAGES DE L'ESPACE (ligne SPACE)
+-----------------------------------------
+- SIZE : la taille de l'espace (petit = réflexions serrées, grand = espacées). Ne change pas la durée.
+- DECAY : la durée de la reverb (0,1 à 30 s). La taille et la durée sont indépendantes.
+- PRE-DELAY : le temps avant que la reverb démarre (0-500 ms). 20-60 ms = la voix reste devant.
+- DENSITY : le grain de la queue : faible = échos distincts, fort = queue lisse et serrée.
+- DIFFUSION : la vitesse à laquelle les échos se fondent : faible = attaques nettes, fort = flou doux.
+- DAMPING : les aigus meurent plus vite que le reste : 0 % = brillant, 100 % = sombre et feutré.
+- MODULATION : un léger mouvement dans la queue (plus vivant, chorus à fond).
+- WIDTH : largeur stéréo de la reverb (0 = mono, 100 % = naturel, 150 % = très large).
+- MIX : la quantité de reverb. Le son direct reste à plein volume jusqu'à 50 %.
+  15-25 % sur une voix ; 100 % = reverb seule (piste d'effet / send).
+- LOW CUT / HIGH CUT : filtres sur la reverb seulement (enlever la boue / adoucir le haut).
+- OUTPUT : volume de sortie (-24 à +12 dB).
+Déjà intégré : coupe de la zone « carton » et de-esser à l'entrée de la reverb (les « s » ne sifflent pas).
+
+
+4. LA SECTION SPECTRALE (ligne SPECTRAL, niveau EXPERIMENTAL)
+-------------------------------------------------------------
+- LOW / MID / HIGH : égaliseur de la reverb (graves 250 Hz, médiums 1,2 kHz, aigus 4,5 kHz, ±12 dB).
+- SHIFT : décale toute la reverb en hauteur (-12 à +12 demi-tons) sans toucher au son direct.
+- SPREAD : étale chaque fréquence sur ses voisines : la queue devient un brouillard harmonique.
+- DYN FILTER : un filtre qui suit le volume du son qui entre.
+  + : la reverb est sombre quand tu joues doucement et s'ouvre quand ça tape ;
+  - : la reverb s'assombrit pendant que tu joues fort et s'éclaircit dans les trous (garde les mots clairs).
+- S. FREEZE : fige le spectre de la reverb à l'instant où on l'allume (une nappe tenue tant qu'il est allumé).
+Le traitement spectral ajoute environ 40 ms à la reverb seulement (comme un petit pre-delay) ;
+le son direct n'est jamais retardé.
+
+
+5. LE MOUVEMENT (ligne MOVEMENT, niveau EXPERIMENTAL)
+-----------------------------------------------------
+Un LFO (oscillateur lent) fait bouger l'espace.
+- RATE : vitesse libre (0,01 à 10 Hz).
+- SYNC + NOTE : calé sur le tempo de FL Studio (4/1 ... 1/16, pointé D, triolet T) et sur la position
+  du morceau (même mouvement à chaque lecture).
+- SHAPE : Sine (doux), Triangle (régulier), Random (pas aléatoires lissés).
+- MOD SIZE : le LFO fait varier la taille. MOD DIFF : la diffusion.
+  MOD SPEC : la couleur (balance graves / aigus, jusqu'à ±9 dB).
+
+
+6. LES MODULES CRÉATIFS (colonne de droite)
+-------------------------------------------
+- FREEZE : gèle l'espace. La queue tient à l'infini et plus rien de nouveau n'y entre :
+  on joue par-dessus une nappe figée.
+- INFINITY : la queue ne s'arrête plus (environ 10 minutes) mais on peut continuer à jouer dedans.
+  Un limiteur doux l'empêche de grossir sans fin.
+- SHIMMER + quantité + intervalle : la queue, transposée, est renvoyée dans l'espace (effet « ange »).
+  Intervalles : +12 (octave), +7 (quinte), +19, +24, -12 (octave basse), +5 (quarte).
+  La quinte et la quarte sont plus discrètes que les octaves.
+- CRUSH + quantité : réduit la résolution et la fréquence d'échantillonnage de la reverb (lo-fi).
+- REVERSE + longueur : la reverb est rejouée à l'envers par tranches (montée en « souffle »).
+  Elle arrive forcément en retard (jusqu'à 2 fois la longueur choisie) : c'est le principe.
+Sécurité : avec FREEZE / INFINITY / SHIMMER, la queue tenue est limitée vers -10 dB RMS, même après
+un passage très fort.
+
+
+7. LES PRESETS
+--------------
+Flèches < > pour passer au suivant / précédent ; clic sur le nom = la liste complète.
+16 presets d'usine, 2 par style :
+  Vocals (Glass Plate, Air Hall), Rap (Tight Booth, Dark Throw), Hyperpop (Shimmer Sky, Crushed Glitter),
+  Synthesizers (Wide Hall, Spectral Smear), Pads (Endless Cloud, Frozen Halo),
+  Drums (Bright Room, Reverse Snare), Sound Design (Reverse Dimension, Pitch Fall),
+  Ambient (Infinite Drift, Spectral Ocean).
+« Init » remet tout par défaut. Un « * » après le nom = tu as modifié le preset.
+Bouton de sauvegarde (flèche vers le bas) : enregistre tes propres presets dans
+  Windows : Documents\Spectral Dimension\Presets      Mac : Documents/Spectral Dimension/Presets
+Le menu permet aussi de supprimer un preset à toi ou d'ouvrir le dossier.
+Charger un preset s'annule avec annuler (Ctrl+Z). Un preset ne touche jamais au bypass.
+
+
+8. ASTUCES
+----------
+- Voix lead : PLATE ou HALL, MIX 15-25 %, PRE-DELAY 30-60 ms, LOW CUT 200-300 Hz.
+- Rap : ROOM, DECAY sous 1 s, ou une « throw » (HALL, DYN FILTER négatif) sur les fins de phrase.
+- Nappe instantanée : envoie un accord, allume FREEZE, joue par-dessus.
+- Transitions : INFINITY + SHIMMER, puis coupe INFINITY pour laisser la queue mourir.
+- Mouvement en rythme : SYNC sur 1/2 ou 1/1, MOD SIZE ou MOD SPEC à 30-50 %.
+
+
+9. TECHNIQUE
+------------
+VST3 (Windows 10/11 64 bits, macOS 11+) et Audio Unit (macOS, Apple Silicon et Intel).
+Mono -> mono, mono -> stéréo, stéréo -> stéréo ; 44,1 à 192 kHz (et au-delà).
+Tous les réglages sont automatisables. Environ 4 % d'un cœur de processeur à 44,1 kHz (7-8 % en mode
+SPECTRAL ou avec tous les modules).
